@@ -141,9 +141,16 @@ poetry() {
   esac
 }
 
+# The same for poem, --no-masking is to let the output from poem slip through
+# so that progress spinners show during run.
+poem() {
+  op run --no-masking --env-file=$HOME/.config/op/poetry.env -- poem "$@"    
+}
+
 # Init cargo
 source $HOME/.cargo/env
 
 # uv completions
 eval "$(uv generate-shell-completion zsh)"
 eval "$(uvx --generate-shell-completion zsh)"
+
