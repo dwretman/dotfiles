@@ -45,6 +45,9 @@ end
 
 vim.cmd.colorscheme("zed-onedark")
 
+-- Avro schemas are JSON
+vim.filetype.add({ extension = { avsc = "json" } })
+
 -- plugins
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
@@ -189,6 +192,13 @@ local servers = {
     settings = { Lua = { workspace = { library = vim.api.nvim_get_runtime_file("", true) } } } },
   { name = "bash-language-server", cmd = { "bash-language-server", "start" },
     filetypes = { "sh", "bash" }, root = { ".git" } },
+  -- from npm: vscode-langservers-extracted
+  { name = "jsonls", cmd = { "vscode-json-language-server", "--stdio" },
+    filetypes = { "json", "jsonc" }, root = { ".git" },
+    init_options = { provideFormatter = true },
+    settings = { json = { validate = { enable = true }, schemas = {
+      { fileMatch = { "*.avsc" }, url = "https://www.schemastore.org/avro-avsc.json" },
+    } } } },
 }
 
 local lsp_group = vim.api.nvim_create_augroup("lsp_start", {})
@@ -204,6 +214,7 @@ for _, server in ipairs(servers) do
         cmd = server.cmd,
         root_dir = vim.fs.root(args.buf, server.root) or vim.fn.getcwd(),
         settings = server.settings,
+        init_options = server.init_options,
       })
     end,
   })

@@ -50,7 +50,16 @@ multicursor.nvim) and Zed's One Dark theme
 are installed by lazy.nvim on first start, and treesitter parsers are compiled
 with `gcc`. Language servers are started when installed (`rust-analyzer`,
 `ruff`, `pyright` or `pylsp`, `clangd`, `lua-language-server`,
-`bash-language-server`).
+`bash-language-server`, `vscode-json-language-server`).
+
+Avro schemas (`*.avsc`) open as JSON, and the JSON language server validates
+them against SchemaStore's Avro schema. Debian doesn't package that server, so
+install it with npm:
+
+```sh
+sudo apt install npm
+sudo npm install -g vscode-langservers-extracted
+```
 
 ## Desktop (sway)
 
