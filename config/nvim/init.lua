@@ -199,6 +199,10 @@ local servers = {
     settings = { json = { validate = { enable = true }, schemas = {
       { fileMatch = { "*.avsc" }, url = "https://www.schemastore.org/avro-avsc.json" },
     } } } },
+  -- from npm: yaml-language-server
+  { name = "yamlls", cmd = { "yaml-language-server", "--stdio" },
+    filetypes = { "yaml" }, root = { ".git" },
+    settings = { yaml = { format = { enable = true }, schemaStore = { enable = true } } } },
 }
 
 local lsp_group = vim.api.nvim_create_augroup("lsp_start", {})
@@ -237,12 +241,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- clear the references highlighted by <Space>h when moving
 vim.api.nvim_create_autocmd("CursorMoved", { callback = function() vim.lsp.buf.clear_references() end })
 
--- helix: python is formatted on save (auto-format = true)
+-- format on save with the named server, per filetype (like helix auto-format = true)
+local format_on_save = { python = "ruff", yaml = "yamlls", json = "jsonls", rust = "rust-analyzer" }
 vim.api.nvim_create_autocmd("BufWritePre", {
-  pattern = "*.py",
   callback = function(args)
-    if #vim.lsp.get_clients({ bufnr = args.buf, name = "ruff" }) > 0 then
-      vim.lsp.buf.format({ bufnr = args.buf, name = "ruff" })
+    local name = format_on_save[vim.bo[args.buf].filetype]
+    if name and #vim.lsp.get_clients({ bufnr = args.buf, name = name }) > 0 then
+      vim.lsp.buf.format({ bufnr = args.buf, name = name })
     end
   end,
 })
