@@ -13,6 +13,7 @@ fixssh() {
 }
 
 alias lg='lazygit'
+alias n='nvim'
 
 # Git worktree add + cd: create branch <branch> in a new worktree at
 # <path>/<branch> and cd into it. Named to sit beside oh-my-zsh's git plugin
