@@ -144,7 +144,14 @@ poetry() {
 # The same for poem, --no-masking is to let the output from poem slip through
 # so that progress spinners show during run.
 poem() {
-  op run --no-masking --env-file=$HOME/.config/op/poetry.env -- poem "$@"    
+  op run --no-masking --env-file=$HOME/.config/op/poetry.env -- poem "$@"
+}
+
+# The same for tox, which runs poetry as a program, not this shell function.
+# tox drops variables not in pass_env, so the tox-poetry-auth plugin
+# (~/.config/op/tox-poetry-auth) is needed to let the token through.
+tox() {
+  op run --env-file="$HOME/.config/op/poetry.env" -- "$(whence -p tox)" "$@"
 }
 
 # Init cargo

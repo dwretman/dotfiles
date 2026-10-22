@@ -61,6 +61,18 @@ sudo apt install npm
 sudo npm install -g vscode-langservers-extracted
 ```
 
+## Private PyPI tokens from 1Password
+
+`zshrc` wraps `poetry`, `poem` and `tox` in `op run`, which sets the
+`POETRY_HTTP_BASIC_*` credentials from the 1Password references in
+`config/op/poetry.env`. tox only passes variables listed in `pass_env` to the
+commands it runs, so install tox with the `tox-poetry-auth` plugin, which adds
+`POETRY_HTTP_BASIC_*` to `pass_env` of every tox environment:
+
+```sh
+uv tool install tox --with ~/.config/op/tox-poetry-auth
+```
+
 ## Desktop (sway)
 
 The sway desktop configs (sway, waybar, foot, swaylock) are under `config/`.

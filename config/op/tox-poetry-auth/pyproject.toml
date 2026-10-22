@@ -1,0 +1,17 @@
+[project]
+name = "tox-poetry-auth"
+version = "0.1.0"
+description = "Pass Poetry's private repository credentials into every tox environment"
+requires-python = ">=3.9"
+dependencies = ["tox>=4"]
+
+[project.entry-points.tox]
+poetry-auth = "tox_poetry_auth"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/tox_poetry_auth.py"]
+sources = ["src"]
