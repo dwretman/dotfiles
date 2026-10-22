@@ -125,7 +125,7 @@ require("lazy").setup({
       })
       require("mini.pairs").setup()
       require("mini.diff").setup({
-        view = { style = "sign", signs = { add = "▍", change = "▍", delete = "▁" } },
+        view = { style = "sign", signs = { add = "▊", change = "▊", delete = "▁" } },
         mappings = { apply = "", reset = "", textobject = "",
           goto_first = "[G", goto_prev = "[g", goto_next = "]g", goto_last = "]G" },
       })
