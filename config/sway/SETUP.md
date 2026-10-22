@@ -140,14 +140,15 @@ cd ~/.dotfiles && rcup config/<app>/<file>   # creates the symlink
    default_floating_border pixel 2
    gaps inner 6
    hide_edge_borders smart
-   client.focused          #4c7899 #285577 #ffffff #7aa6c8   #4c7899
+   client.focused          #88c0d0 #285577 #ffffff #c8e6ee   #88c0d0
    client.focused_inactive #777777 #323232 #aaaaaa #777777   #777777
    client.unfocused        #777777 #222222 #888888 #777777   #777777
    client.urgent           #900000 #900000 #ffffff #900000   #900000
    ```
-   There are no title bars, just a 2px frame: blue on the focused window,
-   gray (`#777777`) on the others. Windows have 6px gaps between them,
-   and a window alone on its workspace has no frame (`hide_edge_borders smart`).
+   There are no title bars, just a 2px frame: pale teal-cyan (`#88c0d0`) on
+   the focused window, gray (`#777777`) on the others. Windows have 6px gaps
+   between them, and a window alone on its workspace has no frame
+   (`hide_edge_borders smart`).
    `child_border` (the last column) is the frame color; `indicator` shows
    where the next window will split. Tabbed and stacked layouts still show
    tab titles.
