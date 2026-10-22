@@ -265,8 +265,13 @@ bindsym $mod+r mode "resize"
     # Special keys to adjust brightness via brightnessctl
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-    # Special key to take a screenshot with grim
-    bindsym Print exec grim
+    # Screenshots with grim (capture), slurp (pick a region), wl-copy, swappy
+    # Full screen to a file in ~/Pictures/Screenshots
+    bindsym Print exec mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
+    # Selected region to the clipboard
+    bindsym Shift+Print exec grim -g "$(slurp)" - | wl-copy
+    # Selected region into swappy to annotate, then save or copy
+    bindsym $mod+Print exec grim -g "$(slurp)" - | swappy -f -
 
 #
 # Status Bar:

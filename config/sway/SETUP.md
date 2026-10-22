@@ -10,7 +10,7 @@ and are symlinked into place by [rcm](https://github.com/thoughtbot/rcm)'s
 ## Packages
 
 ```sh
-sudo apt install sway network-manager-gnome blueman pavucontrol nwg-displays nwg-look lxpolkit waybar desktop-base swaylock swayidle jq
+sudo apt install sway network-manager-gnome blueman pavucontrol nwg-displays nwg-look lxpolkit waybar desktop-base swaylock swayidle jq grim slurp wl-clipboard swappy
 ```
 
 | Area          | Tool                                         | Package                 |
@@ -24,6 +24,7 @@ sudo apt install sway network-manager-gnome blueman pavucontrol nwg-displays nwg
 | Status bar and tray | `waybar` (replaces swaybar)            | `waybar`                |
 | Wallpaper     | `swaybg` (comes with sway), Debian artwork   | `desktop-base`          |
 | Screen lock   | `swaylock`, auto-lock with `swayidle`        | `swaylock` `swayidle`   |
+| Screenshots   | `grim`, `slurp`, `wl-copy`, `swappy`         | `grim` `slurp` `wl-clipboard` `swappy` |
 
 The network and Bluetooth tools need these services to be active:
 
@@ -222,6 +223,26 @@ cd ~/.dotfiles && rcup config/<app>/<file>   # creates the symlink
     window; to stop that too, add `mouse_warping none`. Try it live:
     `swaymsg focus_follows_mouse no`. Docs: `man 5 sway`.
 
+12. **Screenshots** (Utilities section, replacing Debian's plain
+    `bindsym Print exec grim`):
+    ```
+    bindsym Print exec mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
+    bindsym Shift+Print exec grim -g "$(slurp)" - | wl-copy
+    bindsym $mod+Print exec grim -g "$(slurp)" - | swappy -f -
+    ```
+    - `Print`: whole screen (all monitors) saved as a timestamped PNG in
+      `~/Pictures/Screenshots`.
+    - `Shift+Print`: drag a region with the mouse; the image goes to the
+      clipboard (paste it into chat, docs, etc.).
+    - `$mod+Print`: drag a region, then annotate it in swappy (arrows,
+      boxes, text, blur). Save or copy from swappy's toolbar.
+    - In slurp, press Escape to cancel; click a window to select all of it.
+    - Why these tools: they are small native Wayland tools that work with
+      sway's screen-capture protocol. Debian's default only had full-screen
+      `grim` into the current directory, with no region or clipboard.
+    - One monitor only: `grim -o eDP-1 file.png` (names from
+      `swaymsg -t get_outputs`). Docs: `man grim`, `man slurp`, `man swappy`.
+
 ## waybar
 
 Right side, left to right: volume, network, Bluetooth, screen brightness,
@@ -292,6 +313,9 @@ https://github.com/ryanoasis/nerd-fonts/releases.
 | GTK theme, icons, font, cursor | `nwg-look`, then **Apply**                     |
 | Lock screen                  | `$mod+Escape`                                    |
 | Open web browser             | `$mod+Shift+Return`                              |
+| Screenshot: screen to file   | `Print` (saved in `~/Pictures/Screenshots`)      |
+| Screenshot: region to clipboard | `Shift+Print`                                 |
+| Screenshot: region, annotate | `$mod+Print` (swappy)                            |
 | Move workspace to other display | `$mod+m` (needs `jq`)                       |
 | Reload sway config           | `$mod+Shift+c` (`exec` lines only run at login; `exec_always` runs on every reload) |
 | Check config for errors      | `sway -C -c ~/.config/sway/config`               |
