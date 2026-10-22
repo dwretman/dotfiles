@@ -89,6 +89,9 @@ input type:keyboard {
     xkb_layout se
 }
 
+# Focus windows by clicking, not by hovering over them.
+focus_follows_mouse no
+
 ### Window appearance
 #
 # Minimal, Regolith-like look: no title bars, only a thin frame (pale

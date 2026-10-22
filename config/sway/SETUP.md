@@ -211,6 +211,16 @@ cd ~/.dotfiles && rcup config/<app>/<file>   # creates the symlink
     `$mod+Shift+Return` opens Firefox ESR, next to `$mod+Return` for the
     terminal. To use another browser, change `$browser`.
 
+11. **Click to focus** (input section, after the keyboard block):
+    ```
+    focus_follows_mouse no
+    ```
+    Sway's default (`yes`) focuses whatever window the mouse hovers over.
+    With `no`, a window only gets focus when you click it (or use the
+    keyboard). Moving focus with the keyboard still warps the cursor to the
+    window; to stop that too, add `mouse_warping none`. Try it live:
+    `swaymsg focus_follows_mouse no`. Docs: `man 5 sway`.
+
 ## waybar
 
 Right side, left to right: volume, network, Bluetooth, screen brightness,
