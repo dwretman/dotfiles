@@ -275,6 +275,11 @@ alacritty with the One Dark theme:
   `foreground`/`background`/`regular0-7`/`bright0-7` (without the `#`).
 - JetBrainsMono Nerd Font at 11pt (the icon glyphs are needed by starship)
 - no padding, steady block cursor
+- a terminal bell (BEL) only marks the window urgent, without a sound. agent
+  Code in a box container (`yb`) instead sends an OSC 777 notification
+  when it finishes or needs attention, and `[desktop-notifications]` plays
+  `complete.oga` with `pw-play` for it, even when the window has focus. This
+  keeps agent's sound without every shell or editor bell playing it too.
 
 Config: `~/.config/foot/foot.ini`. Changes apply to newly opened terminals.
 Check it with `foot --check-config`. Docs: `man 5 foot.ini`; the commented

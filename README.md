@@ -89,5 +89,6 @@ files even if they are manually manged, I have added them under `tag-global`.
 `yb` (`local/bin/yb`) starts [box](https://box.dev) with
 `config/box/agent-settings.json` mounted as agent Code's
 managed settings (`/etc/agent-code/managed-settings.json`), e.g. `yb agent`.
-Its hooks ring the terminal bell when agent finishes or needs attention, and
-foot's `[bell]` section turns that into a sound on the host.
+Its hooks send a terminal notification (OSC 777) when agent finishes or needs
+attention, and foot's `[desktop-notifications]` section turns that into a sound
+on the host. Ordinary terminal bells stay silent.
