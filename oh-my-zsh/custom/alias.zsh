@@ -15,8 +15,9 @@ fixssh() {
 alias lg='lazygit'
 alias n='nvim'
 
-# Git worktree add + cd: create branch <branch> in a new worktree at
-# <path>/<branch> and cd into it. Named to sit beside oh-my-zsh's git plugin
+# Git worktree add + cd: add a worktree at <path>/<branch> and cd into it.
+# Checks out <branch> if it already exists (locally or on a remote),
+# otherwise creates it from HEAD. Named to sit beside oh-my-zsh's git plugin
 # worktree aliases (gwt, gwta, gwtls, gwtmv, gwtrm).
 gwtac() {
   if (( $# != 2 )); then
@@ -24,5 +25,10 @@ gwtac() {
     return 1
   fi
   local dir="${2%/}/$1"
-  git worktree add -b "$1" "$dir" && cd "$dir"
+  if git show-ref --verify --quiet "refs/heads/$1" ||
+     [[ -n "$(git for-each-ref --format=x "refs/remotes/*/$1")" ]]; then
+    git worktree add "$dir" "$1" && cd "$dir"
+  else
+    git worktree add -b "$1" "$dir" && cd "$dir"
+  fi
 }
