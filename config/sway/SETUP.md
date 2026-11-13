@@ -185,6 +185,7 @@ cd ~/.dotfiles && rcup config/<app>/<file>   # creates the symlink
             before-sleep 'swaylock -f' \
             lock 'swaylock -f'
 
+   bindswitch --locked lid:on exec pgrep -x swaylock || swaylock -f
    bindsym $mod+Escape exec swaylock -f
    ```
    - `$mod+Escape` locks right away (same key as Regolith; `$mod+l` is
@@ -197,6 +198,10 @@ cd ~/.dotfiles && rcup config/<app>/<file>   # creates the symlink
      `idle-dim-overlay`.
    - Locks after 5 min idle; screen turns off after 10 min and comes back on
      at the next key press or mouse movement.
+   - `bindswitch lid:on` locks when the lid closes. With external monitors
+     connected, logind sees the laptop as docked and by default does not
+     suspend on lid close (`HandleLidSwitchDocked=ignore`), so `before-sleep`
+     alone would not lock it.
    - `before-sleep` locks before suspend (e.g. closing the lid), so the screen
      is already locked on wake. `-w` makes the system wait until the lock is up.
    - `lock` makes `loginctl lock-session` lock too.

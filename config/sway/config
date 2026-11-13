@@ -67,6 +67,11 @@ exec swayidle -w \
          before-sleep 'swaylock -f' \
          lock 'swaylock -f'
 
+# Lock when the lid closes. Needed when external monitors are connected:
+# then logind treats the laptop as docked and doesn't suspend on lid close,
+# so the before-sleep lock above never runs. pgrep skips it if already locked.
+bindswitch --locked lid:on exec pgrep -x swaylock || swaylock -f
+
 ### Input configuration
 #
 # Example configuration:
