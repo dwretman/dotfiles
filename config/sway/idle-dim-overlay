@@ -1,0 +1,74 @@
+#!/usr/bin/python3
+"""Fade a translucent black layer over every output. Started and stopped by
+~/.config/sway/idle-dim. Clicks and the pointer pass straight through it.
+
+Needs: python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-gtklayershell-0.1
+"""
+import time
+
+import cairo
+import gi
+
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
+gi.require_version("GtkLayerShell", "0.1")
+from gi.repository import GLib, Gdk, Gtk, GtkLayerShell  # noqa: E402
+
+FADE_SECONDS = 2.0
+MAX_ALPHA = 0.7  # 0 = no dimming, 1 = black
+# Exit on its own in case nothing stops it. The screen is locked by then.
+MAX_LIFETIME_SECONDS = 120
+
+alpha = 0.0
+start = time.monotonic()
+windows = []
+
+
+def draw(_widget, cr):
+    cr.set_operator(cairo.OPERATOR_SOURCE)
+    cr.set_source_rgba(0, 0, 0, alpha)
+    cr.paint()
+    return True
+
+
+def make_window(monitor):
+    win = Gtk.Window()
+    GtkLayerShell.init_for_window(win)
+    GtkLayerShell.set_namespace(win, "idle-dim")
+    GtkLayerShell.set_layer(win, GtkLayerShell.Layer.OVERLAY)
+    GtkLayerShell.set_monitor(win, monitor)
+    for edge in (
+        GtkLayerShell.Edge.TOP,
+        GtkLayerShell.Edge.BOTTOM,
+        GtkLayerShell.Edge.LEFT,
+        GtkLayerShell.Edge.RIGHT,
+    ):
+        GtkLayerShell.set_anchor(win, edge, True)
+    GtkLayerShell.set_exclusive_zone(win, -1)  # cover bars too
+    GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.NONE)
+    visual = win.get_screen().get_rgba_visual()
+    if visual:
+        win.set_visual(visual)
+    win.set_app_paintable(True)
+    win.connect("draw", draw)
+    win.show_all()
+    win.input_shape_combine_region(cairo.Region())  # let input through
+    return win
+
+
+def tick():
+    global alpha
+    progress = min(1.0, (time.monotonic() - start) / FADE_SECONDS)
+    alpha = MAX_ALPHA * progress
+    for win in windows:
+        win.queue_draw()
+    return progress < 1.0
+
+
+display = Gdk.Display.get_default()
+for i in range(display.get_n_monitors()):
+    windows.append(make_window(display.get_monitor(i)))
+
+GLib.timeout_add(16, tick)
+GLib.timeout_add_seconds(MAX_LIFETIME_SECONDS, Gtk.main_quit)
+Gtk.main()

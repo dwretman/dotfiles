@@ -56,10 +56,12 @@ include ~/.config/sway/outputs
 # your displays after another 300 seconds, and turn your screens back on when
 # resumed. It will also lock your screen before your computer goes to sleep.
 
-# Lock after 5 min idle, screen off after 10 min, lock before sleep (e.g.
-# closing the lid) and on `loginctl lock-session`. swaylock's look comes from
+# Dim all outputs after 4:40 idle as a warning (move the mouse to cancel),
+# lock after 5 min, screen off after 10 min, lock before sleep (e.g. closing
+# the lid) and on `loginctl lock-session`. swaylock's look comes from
 # ~/.config/swaylock/config.
 exec swayidle -w \
+         timeout 280 '~/.config/sway/idle-dim dim' resume '~/.config/sway/idle-dim restore' \
          timeout 300 'swaylock -f' \
          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
          before-sleep 'swaylock -f' \

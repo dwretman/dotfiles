@@ -1,0 +1,27 @@
+#!/bin/sh
+# Dim all outputs before swayidle locks the screen, as a hint to move the
+# mouse. Used by the swayidle lines in ~/.config/sway/config.
+#   idle-dim dim      fade a dark overlay over every output
+#   idle-dim restore  remove it
+set -u
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/idle-dim.pid"
+
+stop() {
+    [ -f "$pidfile" ] && kill "$(cat "$pidfile")" 2>/dev/null
+    rm -f "$pidfile"
+}
+
+case "${1:-}" in
+dim)
+    stop
+    "$(dirname "$0")/idle-dim-overlay" &
+    echo $! >"$pidfile"
+    ;;
+restore)
+    stop
+    ;;
+*)
+    echo "usage: $0 dim|restore" >&2
+    exit 1
+    ;;
+esac

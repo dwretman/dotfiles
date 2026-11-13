@@ -10,7 +10,7 @@ and are symlinked into place by [rcm](https://github.com/thoughtbot/rcm)'s
 ## Packages
 
 ```sh
-sudo apt install sway network-manager-gnome blueman pavucontrol nwg-displays nwg-look lxpolkit waybar desktop-base swaylock swayidle jq grim slurp wl-clipboard swappy
+sudo apt install sway network-manager-gnome blueman pavucontrol nwg-displays nwg-look lxpolkit waybar desktop-base swaylock swayidle jq grim slurp wl-clipboard swappy python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-gtklayershell-0.1
 ```
 
 | Area          | Tool                                         | Package                 |
@@ -179,6 +179,7 @@ cd ~/.dotfiles && rcup config/<app>/<file>   # creates the symlink
 9. **Screen locking** (Idle configuration section, plus a key binding):
    ```
    exec swayidle -w \
+            timeout 280 '~/.config/sway/idle-dim dim' resume '~/.config/sway/idle-dim restore' \
             timeout 300 'swaylock -f' \
             timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
             before-sleep 'swaylock -f' \
@@ -188,6 +189,12 @@ cd ~/.dotfiles && rcup config/<app>/<file>   # creates the symlink
    ```
    - `$mod+Escape` locks right away (same key as Regolith; `$mod+l` is
      focus-right).
+   - 20 seconds before locking, `~/.config/sway/idle-dim` fades a dark
+     overlay (`idle-dim-overlay`) over every output, external monitors
+     included, down to 30% brightness over about 2 seconds. Move the mouse or
+     press a key and it goes away and the lock is skipped. The overlay lets
+     clicks through. Tune `FADE_SECONDS` and `MAX_ALPHA` at the top of
+     `idle-dim-overlay`.
    - Locks after 5 min idle; screen turns off after 10 min and comes back on
      at the next key press or mouse movement.
    - `before-sleep` locks before suspend (e.g. closing the lid), so the screen
