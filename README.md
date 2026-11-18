@@ -92,3 +92,7 @@ managed settings (`/etc/agent-code/managed-settings.json`), e.g. `yb agent`.
 Its hooks send a terminal notification (OSC 777) when agent finishes or needs
 attention, and foot's `[desktop-notifications]` section turns that into a sound
 on the host. Ordinary terminal bells stay silent.
+
+`yb` also passes `--agent-config` when `~/.config/agent` exists, so
+`yb agent` uses the host's `agent.json` (box mounts the directory
+read-only and copies it into the box at start).
