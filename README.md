@@ -86,14 +86,21 @@ files even if they are manually manged, I have added them under `tag-global`.
 
 ## box
 
-`yb` (`local/bin/yb`) starts [box](https://box.dev) with
-`config/box/agent-settings.json` mounted as agent Code's
-managed settings (`/etc/agent-code/managed-settings.json`), e.g. `yb agent`.
-Its hooks send a terminal notification (OSC 777) when agent finishes or needs
-attention, and foot's `[desktop-notifications]` section turns that into a sound
-on the host. Ordinary terminal bells stay silent.
+`yb` (`local/bin/yb`) starts [box](https://box.dev) with each coding
+agent's settings from the dotfiles mounted only where that agent runs:
 
-`yb` also mounts `config/agent/agent.json` as agent's config in the
-box (`~/.config/agent/agent.json`), so `yb agent` uses the same
-settings as on the host. It resolves the rcm symlink first, because box's
-`--agent-config` would copy a link whose target isn't in the box.
+- `yb agent`: `config/box/agent-settings.json` as agent Code's
+  managed settings (`/etc/agent-code/managed-settings.json`).
+- `yb agent`: `config/agent/agent.json` as agent's config
+  (`~/.config/agent/agent.json` in the box).
+- `yb`, `yb shell`, `yb run` and `yb fork`: both, since either agent may be
+  started there.
+- Other agents (`yb agent`, ...): none.
+
+The agent settings' hooks send a terminal notification (OSC 777) when agent
+finishes or needs attention, and foot's `[desktop-notifications]` section turns
+that into a sound on the host. Ordinary terminal bells stay silent.
+
+`yb` resolves the rcm symlinks before mounting, because their targets in
+`~/.dotfiles` aren't in the box (box's `--agent-config` would copy a
+dangling link).
