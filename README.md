@@ -95,6 +95,9 @@ agent's settings from the dotfiles mounted only where that agent runs:
   (`~/.config/agent/agent.json` in the box) and
   `config/box/agent-notify/tui.js` as a TUI plugin
   (`~/.config/agent/plugins/box-notify/`).
+  agent runs with `--standalone` (a private server): all boxes share
+  `~/.local/state/agent/service.json` but not a network, so two boxes using
+  agent's background service keep shutting down each other's.
 - `yb`, `yb shell`, `yb run` and `yb fork`: both, since either agent may be
   started there.
 - Other agents (`yb agent`, ...): none.
