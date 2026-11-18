@@ -93,6 +93,7 @@ Its hooks send a terminal notification (OSC 777) when agent finishes or needs
 attention, and foot's `[desktop-notifications]` section turns that into a sound
 on the host. Ordinary terminal bells stay silent.
 
-`yb` also passes `--agent-config` when `~/.config/agent` exists, so
-`yb agent` uses the host's `agent.json` (box mounts the directory
-read-only and copies it into the box at start).
+`yb` also mounts `config/agent/agent.json` as agent's config in the
+box (`~/.config/agent/agent.json`), so `yb agent` uses the same
+settings as on the host. It resolves the rcm symlink first, because box's
+`--agent-config` would copy a link whose target isn't in the box.
