@@ -92,13 +92,16 @@ agent's settings from the dotfiles mounted only where that agent runs:
 - `yb agent`: `config/box/agent-settings.json` as agent Code's
   managed settings (`/etc/agent-code/managed-settings.json`).
 - `yb agent`: `config/agent/agent.json` as agent's config
-  (`~/.config/agent/agent.json` in the box).
+  (`~/.config/agent/agent.json` in the box) and
+  `config/box/agent-notify.js` as a plugin
+  (`~/.config/agent/plugins/`).
 - `yb`, `yb shell`, `yb run` and `yb fork`: both, since either agent may be
   started there.
 - Other agents (`yb agent`, ...): none.
 
-The agent settings' hooks send a terminal notification (OSC 777) when agent
-finishes or needs attention, and foot's `[desktop-notifications]` section turns
+The agent settings' hooks and the agent plugin send a terminal notification
+(OSC 777) when the agent finishes or needs attention (agent: the session goes
+idle, or it asks for a permission or answer), and foot's `[desktop-notifications]` section turns
 that into a sound on the host. Ordinary terminal bells stay silent.
 
 `yb` resolves the rcm symlinks before mounting, because their targets in
