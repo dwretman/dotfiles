@@ -1,0 +1,21 @@
+#!/bin/sh
+# firefox-mic: exit 0 if Firefox is capturing from a microphone, 1 otherwise
+
+if pw-dump | jq -e '
+  any(.[];
+    .type == "PipeWire:Interface:Node"
+    and .info.props["media.class"] == "Stream/Input/Audio"
+    and .info.state == "running"
+    and (
+      (.info.props["application.name"] // "" | test("firefox"; "i"))
+      or (.info.props["application.process.binary"] // "" | test("firefox"; "i"))
+    )
+  )' >/dev/null
+then
+  echo "mic in use"
+  exit 0
+else
+  echo "mic idle"
+  exit 1
+fi
+
