@@ -84,29 +84,3 @@ of every change are in [config/sway/SETUP.md](config/sway/SETUP.md).
 rcm does not track files outside the home directory. To keep track of such
 files even if they are manually manged, I have added them under `tag-global`.
 
-## box
-
-`yb` (`local/bin/yb`) starts [box](https://box.dev) with each coding
-agent's settings from the dotfiles mounted only where that agent runs:
-
-- `yb agent`: `config/box/agent-settings.json` as agent Code's
-  managed settings (`/etc/agent-code/managed-settings.json`).
-- `yb agent`: `config/agent/agent.json` as agent's config
-  (`~/.config/agent/agent.json` in the box) and
-  `config/box/agent-notify/tui.js` as a TUI plugin
-  (`~/.config/agent/plugins/box-notify/`).
-  agent runs with `--standalone` (a private server): all boxes share
-  `~/.local/state/agent/service.json` but not a network, so two boxes using
-  agent's background service keep shutting down each other's.
-- `yb`, `yb shell`, `yb run` and `yb fork`: both, since either agent may be
-  started there.
-- Other agents (`yb agent`, ...): none.
-
-The agent settings' hooks and the agent plugin send a terminal notification
-(OSC 777) when the agent finishes or needs attention (agent v2: a turn ends,
-or it asks for a permission or answer), and foot's `[desktop-notifications]` section turns
-that into a sound on the host. Ordinary terminal bells stay silent.
-
-`yb` resolves the rcm symlinks before mounting, because their targets in
-`~/.dotfiles` aren't in the box (box's `--agent-config` would copy a
-dangling link).

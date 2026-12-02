@@ -54,7 +54,6 @@ Repo path → installed path: `~/.dotfiles/config/X` → `~/.config/X`.
 
 ~/.local/share/fonts/JetBrainsMonoNerdFont/   Nerd Font (not from apt, NOT in the repo)
 
-~/.agent/agent.md   tells agent Code to keep this file up to date
 ```
 
 Not tracked: `outputs` (machine-specific monitor names, written by
@@ -287,8 +286,8 @@ alacritty with the One Dark theme:
   `foreground`/`background`/`regular0-7`/`bright0-7` (without the `#`).
 - JetBrainsMono Nerd Font at 11pt (the icon glyphs are needed by starship)
 - no padding, steady block cursor
-- a terminal bell (BEL) only marks the window urgent, without a sound. agent
-  Code and agent in a box container (`yb`) instead send an OSC 777
+- a terminal bell (BEL) only marks the window urgent, without a sound. Coding
+  agents in a container instead send an OSC 777
   notification when they finish or need attention, and
   `[desktop-notifications]` plays `complete.oga` with `pw-play` for it, even
   when the window has focus. This keeps the agents' sound without every shell
