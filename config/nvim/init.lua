@@ -158,6 +158,13 @@ require("lazy").setup({
     branch = "1.0",
     config = helix.setup_multicursor,
   },
+  {
+    -- in-buffer markdown rendering: `:RenderMarkdown toggle` for raw view
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-mini/mini.nvim" },
+    opts = {},
+  },
 }, {
   install = { colorscheme = { "zed-onedark" } },
   change_detection = { notify = false },
