@@ -4,6 +4,6 @@
 .lesshst
 .viminfo
 .cargo
-.agent
-agent.md
+.claude
+CLAUDE.md
 AGENT_TODO.md
